@@ -104,7 +104,11 @@ try:
                                 black_pieces.pop(i)
                                 black_locations.pop(i)
 
-                        if is_checkmate('black'):
+                        if 'king' not in black_pieces:
+                            game_over = True
+                            winner = 'white'
+                            game_end_reason = "King captured!"
+                        elif is_checkmate('black'):
                             game_over = True
                             winner = 'white'
                             game_end_reason = "Checkmate!"
@@ -176,7 +180,11 @@ try:
                                 white_pieces.pop(i)
                                 white_locations.pop(i)
 
-                        if is_checkmate('white'):
+                        if 'king' not in white_pieces:
+                            game_over = True
+                            winner = 'black'
+                            game_end_reason = "King captured!"
+                        elif is_checkmate('white'):
                             game_over = True
                             winner = 'black'
                             game_end_reason = "Checkmate!"
